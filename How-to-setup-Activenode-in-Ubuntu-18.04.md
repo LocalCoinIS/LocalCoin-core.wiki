@@ -110,7 +110,7 @@ Now you need to update config.ini file and restart your node:
 ```
 cd ~
 cd myactivenode
-nano /witness_node_data_dir/config.ini
+nano witness_node_data_dir/config.ini
 ```
 
 Find these lines and enter your data (name, public key and private key):
