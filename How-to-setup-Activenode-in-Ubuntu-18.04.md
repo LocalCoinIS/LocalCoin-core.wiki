@@ -4,7 +4,7 @@ You should have:
 * an account
 * lifetime membership
 * min balance of 1000 llc
-* your public and private key (with active or owner permissions, not both)
+* your public and private key (with active or owner permissions, not both). Public key you can find here https://wallet.localcoin.is/account/testnet-acc/permissions (in url you should use your username). Private key - unlock your wallet, and click on public key.
 
 You must login as root (or sudo user) user to your server, and start terminal session.
 
@@ -102,7 +102,8 @@ create_activenode username true
 ```
 
 Import key command should look like:
-` import_key testnet-acc P5JUFJhBoxHEKJkjHJKHgjhMyUZ7ot6sWJ3tmmQt4yxtaW `
+
+` import_key testnet-acc 5KQwrPJhBoxHEKJkjHJKHgjhMyUZ7ot6sWJ3tmmQt4yxtaW `
 
 If it's ok, you will see your username in [https://llc.is/#/activenodes](https://llc.is/#/activenodes) standby Activenodes list.
 
