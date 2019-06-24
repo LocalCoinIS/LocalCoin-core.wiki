@@ -131,3 +131,39 @@ sudo systemctl status llcnode
 ```
 
 Your activenode will start mine next day.
+
+# Known issues
+
+If your node in activelist https://llc.is/#/activenodes but % of missed activities = 100%, you node doesn't work properly.
+Check your config file (it should be only one copy of config.ini file!).
+
+## Bad config
+
+You should contain "activenode-account" and "activenode-private-key". All other options leave by default.
+
+Stop your node service, and run it manually.
+
+```
+sudo systemctl stop llcnode
+cd ~
+cd myactivenode
+./witness_node
+```
+
+When node starts you can see details. If there is something wrong with your config file, check what it says.
+
+For example: "activenode-account field is empty!"
+
+## Firewalled
+
+If activenode starts without errors and warnings, check activenode screen.
+
+When your node sent activitity you will see smth like:
+
+```activenode.cpp:227 send_activity activity sent.```
+
+If you see
+
+``` send_activity ERROR: node is firewalled 0.0.0.0```
+
+check 8090 and 11020 for availability.
