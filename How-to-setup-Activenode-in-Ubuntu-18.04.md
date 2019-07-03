@@ -123,6 +123,8 @@ activenode-account = username
 activenode-private-key = ["LLC6MRyAjQq8ud7hVNYcfnVPJqcVpscN5dfHGtHuGYqET5GDW5CV","5KQwrPbwdL6PhXujxW3GfgDhjZ1JiwsST4cqQzDeyXtP79zkvFD3"]
 ```
 
+Make sure you have **deleted # before activenode-account**.
+
 Press ctrl+O and ENTER to save changes. Press ctrl+X to quit editor.
 Restart your service and check status:
 ```
