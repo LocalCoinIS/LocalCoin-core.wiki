@@ -6,7 +6,9 @@ You can check it there: https://llc.is/#/activenodes.
 
 The main reason of this behavior is that activenode has lost connection to the mainnet and start sending activities to its own private network. It could be ddos attack on mainnet, or fault block from witness.
 
-Use `--resync-blockchain` option to check your local copy of blockchain and resync it with the mainnet.
+Use `--resync-blockchain` option to download a copy of blockchain from the mainnet.
+
+Also you can use `--replay-blockchain`, it will check all blocks. It works much faster
 
 If you was following this instructions - https://github.com/LocalCoinIS/LocalCoin-core/wiki/How-to-setup-Activenode-in-Ubuntu-18.04 stop your node service, that resync it, and restart service.
 
@@ -14,7 +16,7 @@ If you was following this instructions - https://github.com/LocalCoinIS/LocalCoi
 sudo systemctl stop llcnode
 cd ~
 cd myactivenode
-./witness_node --resync-blockchain
+./witness_node --replay-blockchain
 ```
 
 Node will start downloading blocks, wait for it's end. Then press ctrl+c to exit and restart the service `sudo systemctl start llcnode`.
@@ -36,7 +38,7 @@ After=network.target
 User=root
 Group=root
 WorkingDirectory=/root/myactivenode
-ExecStart=/root/myactivenode/witness_node --resync-blockchain
+ExecStart=/root/myactivenode/witness_node --replay-blockchain
 
 [Install]
 WantedBy=multi-user.target
