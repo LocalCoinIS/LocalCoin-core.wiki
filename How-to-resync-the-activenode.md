@@ -1,8 +1,10 @@
+## Resync activenode
+
 Sometimes activenode could start skipping blocks. 
 
 You can check it there: https://llc.is/#/activenodes.
 
-The main reason of this behavior that activenode has lost connection to the mainnet and start sending activities to its own private network.
+The main reason of this behavior is that activenode has lost connection to the mainnet and start sending activities to its own private network. It could be ddos attack on mainnet, or fault block from witness.
 
 Use `--resync-blockchain` option to check your local copy of blockchain and resync it with the mainnet.
 
@@ -16,3 +18,38 @@ cd myactivenode
 ```
 
 Node will start downloading blocks, wait for it's end. Then press ctrl+c to exit and restart the service `sudo systemctl start llcnode`.
+
+## How create a resync crontab
+
+If you want your node to be resynced using crontab edit your service file.
+
+Edit your service file `sudo nano /etc/systemd/system/llcnode.service`
+
+Add `--resync-blockchain` option to your exec (path and user must be from your environment):
+
+```
+[Unit]
+Description=Graphene Witness Service
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/root/myactivenode
+ExecStart=/root/myactivenode/witness_node --resync-blockchain
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Save service but pressing ctrl+o and enter.
+
+Now, you service will be resyncing blockchain every time it starts. 
+You can create a crontab event (use https://crontab.guru/):
+
+```
+sudo crontab -e
+0 */12 * * * sudo systemctl restart llcnode
+```
+
+This crontab event will resync your node twice a day.
