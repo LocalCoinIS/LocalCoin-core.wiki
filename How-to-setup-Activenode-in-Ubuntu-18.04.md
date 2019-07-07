@@ -61,7 +61,7 @@ After=network.target
 User=root
 Group=root
 WorkingDirectory=/root/myactivenode
-ExecStart=/root/myactivenode/witness_node
+ExecStart=/root/myactivenode/witness_node --replay-blockchain
 
 [Install]
 WantedBy=multi-user.target
@@ -133,6 +133,13 @@ sudo systemctl status llcnode
 ```
 
 Your activenode will start mine next day.
+
+## Add crontab to resync your node twice a day
+
+```
+sudo crontab -e
+0 */12 * * * sudo systemctl restart llcnode
+```
 
 # Known issues
 
