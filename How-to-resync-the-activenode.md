@@ -27,7 +27,7 @@ If you want your node to be resynced using crontab edit your service file.
 
 Edit your service file `sudo nano /etc/systemd/system/llcnode.service`
 
-Add `--resync-blockchain` option to your exec (path and user must be from your environment):
+Add `--replay-blockchain` option to your exec (path and user must be from your environment):
 
 ```
 [Unit]
@@ -45,6 +45,8 @@ WantedBy=multi-user.target
 ```
 
 Save service but pressing ctrl+o and enter.
+
+Restart your services - `systemctl daemon-reload`.
 
 Now, you service will be resyncing blockchain every time it starts. 
 You can create a crontab event (use https://crontab.guru/):
