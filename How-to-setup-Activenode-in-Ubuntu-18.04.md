@@ -138,7 +138,7 @@ Your activenode will start mine next day.
 
 ```
 sudo crontab -e
-0 */12 * * * sudo systemctl restart llcnode
+0 */6 * * * sudo systemctl restart llcnode
 ```
 
 # Known issues
