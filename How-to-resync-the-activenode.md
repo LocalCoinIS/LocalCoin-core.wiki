@@ -53,7 +53,7 @@ You can create a crontab event (use https://crontab.guru/):
 
 ```
 sudo crontab -e
-0 */12 * * * sudo systemctl restart llcnode
+0 */6 * * * sudo systemctl restart llcnode
 ```
 
-This crontab event will resync your node twice a day.
+This crontab event will resync your node four times a day.
