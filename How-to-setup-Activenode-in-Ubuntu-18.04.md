@@ -14,8 +14,8 @@ sudo apt-get update
 sudo apt-get install -y htop zip unzip wget libcurl3 mc ncdu git nano
 mkdir myactivenode
 cd myactivenode
-wget https://github.com/LocalCoinIS/LocalCoin-core/releases/download/1.0.1/Localcoin-Core-1.0.1-Linux.tgz
-tar -xvzf Localcoin-Core-1.0.1-Linux.tgz
+wget https://github.com/LocalCoinIS/LocalCoin-core/releases/download/1.0.2/Localcoin-Core-1.0.2-Linux.tgz
+tar -xvzf Localcoin-Core-1.0.2-Linux.tgz
 chmod +x cli_wallet delayed_node witness_node
 ./witness_node
 ```
