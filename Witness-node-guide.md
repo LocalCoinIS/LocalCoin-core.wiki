@@ -7,7 +7,7 @@
 
 #### 1st step - Download and start Linux application using compiled binaries.
 ```
-wget https://localcoin.is/sources/witness-wallet_linuxbin_v1.tar.gz
+wget https://github.com/LocalCoinIS/LocalCoin-core/releases/download/1.0.2/Localcoin-Core-1.0.2-Linux.tgz
 tar -xvf witness-wallet_linuxbin_v1.tar.gz
 cd witness-wallet_linuxbin/witness_node
 ```
